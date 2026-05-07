@@ -1,0 +1,35 @@
+main:
+readadc b.0,b1
+serout b.6, n2400, (254,128)
+serout b.6, n2400, ("light=",#b1," ")
+pause 500
+goto main
+
+main:
+readtemp b.7,b1
+b2=b1*9/5 + 32
+serout b.6, n2400, (254,128)
+serout b.6, n2400, ("Temp=",#b2, "F")
+pause 500
+goto main
+
+main:
+readadc b.0,b1
+if b1>200 then
+	high b.3
+	low b.2
+	serout b.6, n2400, (254,128)
+	serout b.6, n2400, ("Bright        ")
+elseif b1>100 then
+	high b.2
+	low b.3
+	serout b.6, n2400, (254,128)
+	serout b.6, n2400, ("Shade      ")
+elseif b1<10 then
+	low b.2
+	low b.3
+	serout b.6, n2400, (254,128)
+	serout b.6, n2400, ("Dark AF      ")
+endif
+pause 500
+goto main
